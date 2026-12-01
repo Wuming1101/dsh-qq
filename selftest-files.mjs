@@ -12,9 +12,9 @@ function check(name, cond, detail = '') {
 
 // ── 1. 出站标记 ─────────────────────────────────────────
 {
-  const r = parseFileMarkers('[[file:D:/0Deepseek Harness/Work/1Talk/四级高频词-Day2-2026-11-14.docx]]\n给你')
+  const r = parseFileMarkers('[[file:D:/workspace/docs/sample-note-2026-11-14.docx]]\n给你')
   check('单个标记：抽出一个文件', r.files.length === 1, JSON.stringify(r.files))
-  check('单个标记：文件名取 basename', r.files[0]?.name === '四级高频词-Day2-2026-11-14.docx', r.files[0]?.name)
+  check('单个标记：文件名取 basename', r.files[0]?.name === 'sample-note-2026-11-14.docx', r.files[0]?.name)
   check('单个标记：剩下的字里没有标记', !r.text.includes('[[file:'), JSON.stringify(r.text))
   check('单个标记：剩下的字还在', r.text.includes('给你'), JSON.stringify(r.text))
 }
@@ -61,10 +61,10 @@ check('file:/// 写法：能发', resolveSendableFile(`file:///${inside.replace(
   const box = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-qq-inbox-'))
   const src = path.join(box, 'src.docx')
   fs.writeFileSync(src, 'fake docx bytes')
-  const first = saveReceivedFile(src, '四级高频词.docx', box)
+  const first = saveReceivedFile(src, '示例文档.docx', box)
   check('落盘：按 日期/文件名 建路径', first.includes(path.join('收件', '')) === false && fs.existsSync(first), first)
   check('落盘：内容一致', fs.readFileSync(first, 'utf8') === 'fake docx bytes')
-  const second = saveReceivedFile(src, '四级高频词.docx', box)
+  const second = saveReceivedFile(src, '示例文档.docx', box)
   check('落盘：重名不覆盖', second !== first && fs.existsSync(first) && fs.existsSync(second), second)
   fs.rmSync(box, { recursive: true, force: true })
 }

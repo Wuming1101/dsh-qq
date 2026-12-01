@@ -78,7 +78,7 @@ export function parseFileMarkers(raw) {
 }
 
 // 不该往外发的路径：凭据、profile、记忆库。导出供自测。
-const BLOCKED_FILE_RE = /(?:\.credentials\.ya?ml|\.dsh[\\/]|companion-memory|1Deepseek memory)/i;
+const BLOCKED_FILE_RE = /(?:\.credentials\.ya?ml|\.dsh[\\/]|companion-memory|memory\.db|memory-store)/i;
 
 // 能不能发这个文件：必须在允许目录里、存在、是普通文件、不超上限。导出供自测。
 export function resolveSendableFile(rawPath, roots, maxBytes = 0) {
